@@ -1,0 +1,36 @@
+{
+  "students": [
+    {
+      "studentID": "SAI/C/2601",
+      "password": "SAI/C/2601",
+      "studentName": "ARYAV SINGH",
+      "email": "",
+      "phone": "",
+      "assignedCourseID": "C101",
+      "startDate": "2026-07-06",
+      "feeStatus": "paid",
+      "totalFee": 300,
+      "paidAmount": 300,
+      "pendingAmount": 0,
+      "completedVideos": [],
+      "completedMCQ": false,
+      "completionPIN": "SAI2026X7K9M2"
+    },
+    {
+      "studentID": "SAI2026003",
+      "password": "student123",
+      "studentName": "Rahul Mishra",
+      "email": "rahul@example.com",
+      "phone": "9876543212",
+      "assignedCourseID": "C102",
+      "startDate": "2026-07-06",
+      "feeStatus": "paid",
+      "totalFee": 300,
+      "paidAmount": 300,
+      "pendingAmount": 0,
+      "completedVideos": [],
+      "completedMCQ": false,
+      "completionPIN": "SAI2026R2M4Q9"
+    }
+  ]
+}
