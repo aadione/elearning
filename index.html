@@ -1,0 +1,3045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ARADHYANTA INSTITUTIONS | Student Portal LMS</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        /* ===== DESIGN TOKENS: ARADHYANTA INSTITUTIONS ===== */
+        :root {
+            --navy: #14243A;
+            --navy-hover: #1C314F;
+            --navy-soft: #EBF0F6;
+            --slate: #536477;
+            --slate-light: #7A8B9E;
+            --gold: #C5A253;
+            --gold-hover: #B28F40;
+            --gold-soft: #FAF5E8;
+            --bg: #F6F7F9;
+            --surface: #FFFFFF;
+            --border: #E2E6EC;
+            --border-strong: #CBD3DE;
+            --text: #202A36;
+            --success: #24845D;
+            --success-soft: #EAF5F0;
+            --danger: #C0392B;
+            --danger-soft: #FCECEB;
+            --warning: #B87314;
+            --warning-soft: #FDF4E6;
+
+            --shadow-xs: 0 1px 2px rgba(20, 36, 58, 0.04);
+            --shadow-sm: 0 2px 8px rgba(20, 36, 58, 0.06);
+            --shadow-md: 0 8px 24px rgba(20, 36, 58, 0.10);
+            --shadow-lg: 0 20px 48px rgba(20, 36, 58, 0.16);
+
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --sidebar-w: 256px;
+            --header-h: 64px;
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --transition: 0.18s ease;
+        }
+
+        /* ===== RESET ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+        body {
+            font-family: var(--font);
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.5;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        button, input {
+            font-family: var(--font);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 22px;
+            background: var(--navy);
+            color: var(--surface);
+            font-weight: 600;
+            font-size: 0.875rem;
+            border: 1px solid var(--navy);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-primary:hover {
+            background: var(--navy-hover);
+            border-color: var(--navy-hover);
+        }
+        .btn-primary:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--surface);
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 0.875rem;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-secondary:hover {
+            background: var(--bg);
+            border-color: var(--navy);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: transparent;
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 0.8125rem;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-outline:hover {
+            background: var(--navy);
+            color: var(--surface);
+            border-color: var(--navy);
+        }
+        .btn-outline:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+        .btn-outline:disabled:hover {
+            background: transparent;
+            color: var(--navy);
+            border-color: var(--border-strong);
+        }
+
+        .btn-sm {
+            padding: 7px 13px;
+            font-size: 0.78125rem;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            line-height: 1.2;
+        }
+
+        /* ===== LOGIN PAGE ===== */
+        .login-page {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--surface);
+        }
+        .login-brand-panel {
+            background: var(--navy);
+            color: var(--surface);
+            padding: 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+        .login-brand-panel::after {
+            content: '';
+            position: absolute;
+            bottom: -120px;
+            right: -120px;
+            width: 380px;
+            height: 380px;
+            border: 1px solid rgba(197, 162, 83, 0.22);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .brand-mark-lg {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .brand-emblem {
+            width: 44px;
+            height: 44px;
+            background: var(--gold);
+            color: var(--navy);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.125rem;
+            letter-spacing: -0.5px;
+            flex-shrink: 0;
+        }
+        .brand-wordmark h1 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1.2;
+        }
+        .brand-wordmark span {
+            font-size: 0.72rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+        .login-panel-copy {
+            max-width: 420px;
+            position: relative;
+            z-index: 1;
+        }
+        .login-panel-copy h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+        .login-panel-copy p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.9375rem;
+            line-height: 1.65;
+        }
+        .login-panel-meta {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            font-size: 0.8125rem;
+            color: rgba(255, 255, 255, 0.65);
+            position: relative;
+            z-index: 1;
+        }
+        .login-panel-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .login-panel-meta i {
+            color: var(--gold);
+        }
+
+        .login-form-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+            background: var(--bg);
+        }
+        .login-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px 36px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: var(--shadow-sm);
+        }
+        .login-card .logo {
+            margin-bottom: 28px;
+        }
+        .login-card .logo .mobile-brand {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .login-card .logo h2 {
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -0.02em;
+        }
+        .login-card .logo h2 span {
+            color: var(--gold);
+        }
+        .login-card .logo p {
+            font-size: 0.875rem;
+            color: var(--slate);
+            margin-top: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.8125rem;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            font-size: 0.9375rem;
+            background: var(--surface);
+            color: var(--text);
+            transition: var(--transition);
+        }
+        .form-group input::placeholder {
+            color: var(--slate-light);
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(20, 36, 58, 0.08);
+        }
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            color: var(--slate);
+            cursor: pointer;
+            padding: 6px;
+            font-size: 0.9rem;
+            border-radius: 4px;
+        }
+        .password-toggle:hover {
+            color: var(--navy);
+        }
+        #loginPassword {
+            padding-right: 40px;
+        }
+        .login-card .btn-primary {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 0.9375rem;
+            margin-top: 6px;
+        }
+        .login-error {
+            background: var(--danger-soft);
+            color: var(--danger);
+            border: 1px solid rgba(192, 57, 43, 0.2);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            margin-top: 14px;
+            display: none;
+        }
+        .login-error.show {
+            display: block;
+        }
+        .login-card .footer-text {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            color: var(--slate);
+            margin-top: 24px;
+            border-top: 1px solid var(--border);
+            padding-top: 18px;
+        }
+        .login-card .footer-text i {
+            color: var(--success);
+        }
+
+        /* ===== MAIN APP SHELL ===== */
+        .app-container {
+            display: none;
+            min-height: 100vh;
+            background: var(--bg);
+        }
+        .app-container.active {
+            display: flex;
+        }
+
+        /* SIDEBAR */
+        .app-sidebar {
+            width: var(--sidebar-w);
+            background: var(--navy);
+            color: var(--surface);
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            z-index: 200;
+            transition: transform 0.25s ease;
+        }
+        .sidebar-brand {
+            height: var(--header-h);
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            flex-shrink: 0;
+        }
+        .sidebar-brand .emblem {
+            width: 34px;
+            height: 34px;
+            background: var(--gold);
+            color: var(--navy);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+        .sidebar-brand .text {
+            font-size: 0.8125rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1.15;
+            color: var(--surface);
+        }
+        .sidebar-brand .sub {
+            font-size: 0.65rem;
+            color: var(--gold);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 600;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .app-nav {
+            flex: 1;
+            padding: 16px 12px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .nav-section-label {
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.42);
+            padding: 12px 12px 6px;
+        }
+        .app-nav .nav-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            background: transparent;
+            border: none;
+            border-radius: var(--radius-sm);
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+            white-space: nowrap;
+        }
+        .app-nav .nav-btn i {
+            width: 18px;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+        .app-nav .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--surface);
+        }
+        .app-nav .nav-btn.active {
+            background: rgba(197, 162, 83, 0.16);
+            color: var(--gold);
+            font-weight: 600;
+        }
+        .app-nav .nav-btn.active i {
+            color: var(--gold);
+            opacity: 1;
+        }
+
+        .sidebar-footer {
+            padding: 14px 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.65);
+        }
+        .sidebar-footer i {
+            color: var(--success);
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 36, 58, 0.5);
+            z-index: 150;
+        }
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* MAIN WRAPPER */
+        .app-main {
+            flex: 1;
+            margin-left: var(--sidebar-w);
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* TOP HEADER */
+        .app-header {
+            height: var(--header-h);
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            gap: 16px;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--navy);
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .header-page-title {
+            font-size: 1.0625rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .app-header .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .user-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--navy-soft);
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+        }
+        .app-header .user-info .name {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--navy);
+        }
+        .app-header .user-info .logout-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--slate);
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: var(--transition);
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .app-header .user-info .logout-btn:hover {
+            color: var(--danger);
+            border-color: var(--danger);
+            background: var(--danger-soft);
+        }
+
+        /* CONTENT AREA */
+        .app-content {
+            flex: 1;
+            padding: 28px;
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .app-content .page {
+            display: none;
+            animation: fadeIn 0.2s ease;
+        }
+        .app-content .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            margin-bottom: 24px;
+        }
+        .section-header h2 {
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header h2 i {
+            color: var(--gold);
+            font-size: 1.15rem;
+        }
+        .section-header p {
+            color: var(--slate);
+            font-size: 0.875rem;
+            margin-top: 4px;
+        }
+
+        /* ===== NOTICE / ANNOUNCEMENTS PAGE ===== */
+        .notice-page .notice-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--gold);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow-xs);
+            max-width: 780px;
+        }
+        .notice-page .notice-card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+        .notice-page .notice-card h2 span {
+            color: var(--gold-hover);
+        }
+        .notice-page .notice-card .welcome {
+            font-size: 0.9375rem;
+            color: var(--slate);
+            margin-bottom: 24px;
+        }
+        .notice-page .notice-card .announcements {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 20px 22px;
+            margin-bottom: 24px;
+        }
+        .notice-page .notice-card .announcements h4 {
+            font-size: 0.8125rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--navy);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .notice-page .notice-card .announcements h4 i {
+            color: var(--gold-hover);
+        }
+        .notice-page .notice-card .announcements ul {
+            list-style: none;
+        }
+        .notice-page .notice-card .announcements ul li {
+            padding: 10px 0;
+            font-size: 0.875rem;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .notice-page .notice-card .announcements ul li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .notice-page .notice-card .announcements ul li i {
+            color: var(--gold);
+            font-size: 0.45rem;
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+
+        /* ===== DASHBOARD ===== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.65fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+        .dash-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow-xs);
+        }
+        .dash-card .card-title {
+            font-size: 0.9375rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .dash-card .card-title i {
+            color: var(--gold-hover);
+            font-size: 0.9rem;
+        }
+
+        .progress-ring {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+        .progress-ring .ring {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: conic-gradient(var(--navy) 0%, var(--border) 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .progress-ring .ring .inner {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+        .progress-ring .details {
+            flex: 1;
+            min-width: 0;
+        }
+        .progress-ring .details .stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            font-size: 0.875rem;
+            border-bottom: 1px solid var(--border);
+            gap: 12px;
+        }
+        .progress-ring .details .stat:last-child {
+            border-bottom: none;
+        }
+        .progress-ring .details .stat .label {
+            color: var(--slate);
+        }
+        .progress-ring .details .stat .value {
+            font-weight: 600;
+            color: var(--navy);
+            text-align: right;
+        }
+
+        .course-info-list {
+            display: flex;
+            flex-direction: column;
+        }
+        .course-info-list .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.875rem;
+            gap: 12px;
+        }
+        .course-info-list .item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .course-info-list .item .label {
+            color: var(--slate);
+        }
+        .course-info-list .item .value {
+            font-weight: 600;
+            color: var(--navy);
+            text-align: right;
+        }
+
+        .fee-status-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+        }
+        .fee-status-box .fee-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 0.875rem;
+        }
+        .fee-status-box .fee-row .label {
+            color: var(--slate);
+        }
+        .fee-status-box .fee-row .value {
+            font-weight: 600;
+            color: var(--navy);
+        }
+        .fee-status-box .fee-row .value.paid {
+            color: var(--success);
+        }
+        .fee-status-box .fee-row .value.pending {
+            color: var(--danger);
+        }
+
+        /* ===== VIDEO LECTURES ===== */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .video-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .video-card:hover {
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-sm);
+        }
+        .video-card .thumb {
+            background: var(--navy);
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--surface);
+            position: relative;
+            min-height: 132px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-card .thumb .play-icon {
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 6px;
+        }
+        .video-card .thumb .video-number {
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.65);
+            font-weight: 600;
+        }
+        .video-card .thumb .lock-icon {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.55);
+        }
+        .video-card .thumb .status-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            color: var(--surface);
+        }
+        .video-card .thumb .status-badge.completed {
+            background: var(--success);
+            color: var(--surface);
+        }
+        .video-card .thumb .status-badge.unlocked {
+            background: var(--gold);
+            color: var(--navy);
+        }
+        .video-card .thumb .status-badge.locked {
+            background: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .video-card .thumb .offline-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--success);
+            color: var(--surface);
+            display: none;
+        }
+        .video-card .thumb .offline-badge.show {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .video-card .info {
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .video-card .info h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+        .video-card .info p {
+            font-size: 0.8125rem;
+            color: var(--slate);
+            margin-bottom: 14px;
+            flex: 1;
+        }
+        .video-card .info .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .video-card .info .actions .btn-sm.watch {
+            background: var(--navy);
+            color: var(--surface);
+        }
+        .video-card .info .actions .btn-sm.watch:hover {
+            background: var(--navy-hover);
+        }
+        .video-card .info .actions .btn-sm.watch:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .video-card .info .actions .btn-sm.complete {
+            background: var(--success);
+            color: var(--surface);
+        }
+        .video-card .info .actions .btn-sm.complete:hover {
+            filter: brightness(0.92);
+        }
+        .video-card .info .actions .btn-sm.done {
+            background: var(--success-soft);
+            color: var(--success);
+            cursor: default;
+        }
+        .video-card .info .actions .btn-sm.download-btn {
+            background: var(--surface);
+            color: var(--navy);
+            border-color: var(--border-strong);
+        }
+        .video-card .info .actions .btn-sm.download-btn:hover {
+            background: var(--bg);
+        }
+        .video-card .info .actions .btn-sm.download-btn.downloaded {
+            background: var(--success-soft);
+            color: var(--success);
+            border-color: rgba(36, 132, 93, 0.3);
+        }
+        .video-card .info .actions .btn-sm.download-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .download-progress-bar {
+            width: 100%;
+            height: 4px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+            display: none;
+        }
+        .download-progress-bar.active {
+            display: block;
+        }
+        .download-progress-bar .fill {
+            height: 100%;
+            background: var(--success);
+            width: 0%;
+            transition: width 0.25s ease;
+        }
+
+        /* ===== VIDEO PLAYER MODAL ===== */
+        .player-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 20, 32, 0.88);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .player-modal.active {
+            display: flex;
+        }
+        .player-modal .player-container {
+            background: #0F1722;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 920px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+        .player-modal .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            background: rgba(15, 23, 34, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--surface);
+            font-size: 1.25rem;
+            cursor: pointer;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: var(--transition);
+        }
+        .player-modal .close-btn:hover {
+            background: var(--danger);
+            border-color: var(--danger);
+        }
+        .player-modal .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            background: #000;
+        }
+        .player-modal .video-wrapper video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            outline: none;
+        }
+        .player-modal .video-info {
+            padding: 14px 20px;
+            background: #14243A;
+            color: var(--surface);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .player-modal .video-info .title {
+            font-weight: 600;
+            font-size: 0.9375rem;
+        }
+        .player-modal .video-info .status {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.8);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .player-modal .video-info .offline-indicator {
+            color: #6CE0AE;
+        }
+        .player-modal .video-info .online-indicator {
+            color: var(--gold);
+        }
+        .player-modal .custom-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
+            padding: 18px 16px 12px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            z-index: 5;
+        }
+        .player-modal .video-wrapper:hover .custom-controls,
+        .player-modal .video-wrapper.show-controls .custom-controls {
+            opacity: 1;
+        }
+        .player-modal .controls-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .player-modal .ctrl-btn {
+            background: none;
+            border: none;
+            color: var(--surface);
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 4px 6px;
+            opacity: 0.9;
+        }
+        .player-modal .ctrl-btn:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+        .player-modal .progress-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+        .player-modal .time-display {
+            color: var(--surface);
+            font-size: 0.72rem;
+            font-variant-numeric: tabular-nums;
+            min-width: 36px;
+            text-align: center;
+        }
+        .player-modal input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+        }
+        .player-modal .progress-container input[type="range"] {
+            flex: 1;
+            min-width: 40px;
+        }
+        .player-modal .volume-container {
+            display: flex;
+            align-items: center;
+        }
+        .player-modal .volume-container input[type="range"] {
+            width: 56px;
+        }
+        .player-modal input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 2px solid var(--surface);
+        }
+
+        /* ===== STUDY MATERIALS ===== */
+        .material-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .material-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 22px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            transition: var(--transition);
+        }
+        .material-card:hover {
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-sm);
+        }
+        .material-card .icon {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            background: var(--navy-soft);
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+        }
+        .material-card h4 {
+            font-size: 0.9375rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+        .material-card p {
+            font-size: 0.8125rem;
+            color: var(--slate);
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        /* ===== MCQ ASSESSMENTS ===== */
+        .mcq-container {
+            max-width: 820px;
+        }
+        .mcq-question {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 22px 24px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+        }
+        .mcq-question .q-text {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--navy);
+            margin-bottom: 14px;
+        }
+        .mcq-question .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .mcq-question .options label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.875rem;
+        }
+        .mcq-question .options label:hover {
+            border-color: var(--navy);
+            background: var(--bg);
+        }
+        .mcq-question .options input[type="radio"] {
+            accent-color: var(--navy);
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+        .mcq-question .options label.selected {
+            border-color: var(--navy);
+            background: var(--navy-soft);
+            font-weight: 500;
+        }
+        .mcq-question .options label.correct {
+            border-color: var(--success);
+            background: var(--success-soft);
+            color: var(--success);
+            font-weight: 500;
+        }
+        .mcq-question .options label.wrong {
+            border-color: var(--danger);
+            background: var(--danger-soft);
+            color: var(--danger);
+        }
+        .mcq-question .options label.disabled {
+            cursor: default;
+        }
+        .mcq-submit-area {
+            margin-top: 20px;
+        }
+        .mcq-result {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+            border: 1px solid var(--border);
+            margin-top: 18px;
+            display: none;
+        }
+        .mcq-result.show {
+            display: block;
+        }
+        .mcq-result .score {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+        .mcq-result .score span {
+            color: var(--success);
+        }
+        .mcq-result .msg {
+            font-size: 0.9rem;
+            color: var(--slate);
+            margin-top: 4px;
+        }
+
+        /* ===== PROFILE ===== */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            max-width: 920px;
+        }
+        .profile-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 1px solid var(--border);
+        }
+        .profile-card .label {
+            font-size: 0.72rem;
+            color: var(--slate);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .profile-card .value {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-top: 4px;
+            word-break: break-word;
+        }
+        .profile-card .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 14px 0;
+        }
+
+        /* ===== COMPLETION BOX ===== */
+        .completion-box {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 32px;
+            text-align: center;
+            max-width: 600px;
+            margin: 24px auto 0;
+            border: 1px solid var(--success);
+            box-shadow: var(--shadow-sm);
+        }
+        .completion-box .big-icon {
+            font-size: 2.5rem;
+            color: var(--success);
+            margin-bottom: 10px;
+        }
+        .completion-box h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+        .completion-box .pin-display {
+            background: var(--bg);
+            border: 1px dashed var(--gold);
+            border-radius: var(--radius-sm);
+            padding: 12px 20px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: 0.2em;
+            margin: 14px 0;
+            font-family: monospace;
+        }
+        .completion-box .note {
+            color: var(--slate);
+            font-size: 0.875rem;
+        }
+
+        /* ===== TOAST & LOADING ===== */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--navy);
+            color: var(--surface);
+            padding: 12px 18px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-md);
+            z-index: 9999;
+            max-width: 340px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.25s ease;
+            border-left: 3px solid var(--gold);
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .toast.success {
+            border-left-color: var(--success);
+        }
+        .toast.error {
+            border-left-color: var(--danger);
+        }
+
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 36, 58, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            padding: 20px;
+        }
+        .loading-overlay.active {
+            display: flex;
+        }
+        .loading-overlay .box {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 32px 36px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            max-width: 320px;
+            width: 100%;
+        }
+        .loading-overlay .spinner {
+            width: 38px;
+            height: 38px;
+            border: 3px solid var(--border);
+            border-top-color: var(--navy);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 14px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .loading-overlay p {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 0.95rem;
+        }
+        .loading-overlay .sub {
+            font-size: 0.8rem;
+            color: var(--slate);
+            margin-top: 2px;
+        }
+        .loading-overlay .error-msg {
+            color: var(--danger);
+            font-size: 0.8125rem;
+            margin-top: 12px;
+            display: none;
+        }
+        .loading-overlay .error-msg.show {
+            display: block;
+        }
+        .loading-overlay .retry-btn {
+            margin-top: 14px;
+            padding: 8px 20px;
+            background: var(--navy);
+            color: var(--surface);
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .video-error-overlay {
+            position: absolute;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 23, 34, 0.9);
+            color: var(--surface);
+            z-index: 6;
+            flex-direction: column;
+            gap: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        .video-error-overlay.show {
+            display: flex;
+        }
+        .video-error-overlay i {
+            font-size: 2rem;
+            color: var(--gold);
+        }
+        .video-error-overlay p {
+            font-size: 0.85rem;
+            max-width: 380px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .video-error-overlay .retry-video-btn {
+            padding: 8px 20px;
+            background: var(--gold);
+            color: var(--navy);
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .login-page {
+                grid-template-columns: 1fr;
+            }
+            .login-brand-panel {
+                display: none;
+            }
+            .login-card .logo .mobile-brand {
+                display: flex;
+            }
+            .app-sidebar {
+                transform: translateX(-100%);
+            }
+            .app-sidebar.open {
+                transform: translateX(0);
+            }
+            .app-main {
+                margin-left: 0;
+            }
+            .mobile-menu-btn {
+                display: inline-flex;
+            }
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .material-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .app-header {
+                padding: 0 16px;
+            }
+            .app-content {
+                padding: 20px 16px 36px;
+            }
+            .video-grid,
+            .material-grid,
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+            .progress-ring {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+            .progress-ring .details {
+                width: 100%;
+            }
+            .notice-page .notice-card {
+                padding: 22px 18px;
+            }
+            .app-header .user-info .name {
+                display: none;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .login-form-panel {
+                padding: 20px 14px;
+            }
+            .login-card {
+                padding: 28px 20px;
+            }
+            .dash-card,
+            .mcq-question,
+            .profile-card {
+                padding: 18px 16px;
+            }
+            .player-modal .volume-container {
+                display: none;
+            }
+            .toast {
+                left: 16px;
+                right: 16px;
+                bottom: 16px;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== LOADING OVERLAY ===== -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="box">
+            <div class="spinner" id="loadSpinner"></div>
+            <p id="loadTitle">Loading Data…</p>
+            <div class="sub" id="loadSub">Connecting to JSON files</div>
+            <div class="error-msg" id="loadError">
+                <i class="fas fa-exclamation-triangle"></i> Failed to load data files.
+                <br /><button class="retry-btn" id="retryBtn"><i class="fas fa-sync"></i> Retry</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ===== LOGIN PAGE ===== -->
+    <div class="login-page" id="loginPage">
+        <aside class="login-brand-panel">
+            <div class="brand-mark-lg">
+                <div class="brand-emblem">AI</div>
+                <div class="brand-wordmark">
+                    <h1>ARADHYANTA INSTITUTIONS</h1>
+                    <span>Student Learning Management System</span>
+                </div>
+            </div>
+            <div class="login-panel-copy">
+                <h2>Structured learning, measurable progress.</h2>
+                <p>Access your assigned curriculum, recorded video lectures, downloadable study materials, MCQ assessments, and official certification from one secure institutional workspace.</p>
+            </div>
+            <div class="login-panel-meta">
+                <span><i class="fas fa-shield-alt"></i> Authenticated Portal</span>
+                <span><i class="fas fa-cloud-download-alt"></i> Offline Video Support</span>
+                <span><i class="fas fa-award"></i> Verified Certificates</span>
+            </div>
+        </aside>
+
+        <main class="login-form-panel">
+            <div class="login-card">
+                <div class="logo">
+                    <div class="mobile-brand">
+                        <div class="brand-emblem" style="width:36px;height:36px;font-size:0.9rem;">AI</div>
+                        <div style="line-height:1.15;">
+                            <div style="font-size:0.9rem;font-weight:700;color:var(--navy);">ARADHYANTA INSTITUTIONS</div>
+                            <div style="font-size:0.68rem;font-weight:600;color:var(--gold-hover);text-transform:uppercase;letter-spacing:0.06em;">Student LMS</div>
+                        </div>
+                    </div>
+                    <h2>Student Sign <span>In</span></h2>
+                    <p>Enter your Student ID and password to continue.</p>
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginStudentId">Student ID</label>
+                        <input type="text" id="loginStudentId" placeholder="Enter your Student ID" required autocomplete="username" />
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password" />
+                            <button type="button" class="password-toggle" id="togglePasswordBtn" aria-label="Show or hide password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Sign In to Portal
+                    </button>
+                    <div class="login-error" id="loginError">Invalid Student ID or Password</div>
+                </form>
+                <div class="footer-text">
+                    <i class="fas fa-lock"></i> Secure Institutional Portal · Contact office for access support
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===== APP CONTAINER ===== -->
+    <div class="app-container" id="appContainer">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="app-sidebar" id="appSidebar">
+            <div class="sidebar-brand">
+                <div class="emblem">AI</div>
+                <div>
+                    <div class="text">ARADHYANTA</div>
+                    <span class="sub">Institutions LMS</span>
+                </div>
+            </div>
+
+            <nav class="app-nav" id="appNav" aria-label="Primary Navigation">
+                <div class="nav-section-label">Learning</div>
+                <button class="nav-btn active" data-page="notice"><i class="fas fa-bullhorn"></i> Announcements</button>
+                <button class="nav-btn" data-page="dashboard"><i class="fas fa-th-large"></i> Overview</button>
+                <button class="nav-btn" data-page="videos"><i class="fas fa-play-circle"></i> Video Lessons</button>
+                <button class="nav-btn" data-page="materials"><i class="fas fa-book-open"></i> Study Materials</button>
+                <button class="nav-btn" data-page="mcq"><i class="fas fa-clipboard-check"></i> Assessments</button>
+                <div class="nav-section-label">Account</div>
+                <a class="nav-btn" href="/certificate" target="_blank"><i class="fas fa-certificate"></i> Certificates</a>
+                <button class="nav-btn" data-page="profile"><i class="fas fa-user-circle"></i> My Profile</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <i class="fas fa-shield-alt"></i>
+                <span id="sidebarStudentName">Student Portal</span>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <div class="app-main">
+            <!-- TOP HEADER -->
+            <header class="app-header">
+                <div class="header-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="header-page-title" id="pageHeadingTitle">Announcements</h1>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar" id="headerStudentInitials">ST</div>
+                    <span class="name" id="headerStudentName">Student</span>
+                    <button class="logout-btn" id="logoutBtn" title="Logout" aria-label="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- CONTENT -->
+            <main class="app-content">
+
+                <!-- NOTICE PAGE -->
+                <div class="page active" id="page-notice">
+                    <div class="notice-page">
+                        <div class="notice-card">
+                            <h2>Welcome, <span id="noticeStudentName">Student</span></h2>
+                            <p class="welcome">You are signed in to the ARADHYANTA INSTITUTIONS Student Learning Management System.</p>
+                            <div class="announcements">
+                                <h4><i class="fas fa-bullhorn"></i> Important Announcements</h4>
+                                <ul>
+                                    <li><i class="fas fa-circle"></i><span>New video lectures are unlocked daily at 12:00 AM.</span></li>
+                                    <li><i class="fas fa-circle"></i><span>Complete all video lessons and MCQ assessments to receive your completion PIN.</span></li>
+                                    <li><i class="fas fa-circle"></i><span>For technical support, please contact the institute office.</span></li>
+                                    <li><i class="fas fa-circle"></i><span>Your official certificate will be issued after PIN verification by the institute.</span></li>
+                                    <li><i class="fas fa-circle"></i><span><strong>Offline Mode:</strong> Download eligible videos to watch without an internet connection.</span></li>
+                                </ul>
+                            </div>
+                            <button class="btn-primary" id="startCourseBtn">
+                                <i class="fas fa-arrow-right"></i> Go to Course Overview
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DASHBOARD / OVERVIEW PAGE -->
+                <div class="page" id="page-dashboard">
+                    <div class="section-header">
+                        <h2><i class="fas fa-th-large"></i> Learning Overview</h2>
+                        <p>Track your active course progress, assessments, materials, and account status.</p>
+                    </div>
+                    <div class="dashboard-grid">
+                        <div>
+                            <div class="dash-card">
+                                <div class="card-title"><i class="fas fa-chart-pie"></i> Overall Progress</div>
+                                <div class="progress-ring">
+                                    <div class="ring" id="progressRing">
+                                        <div class="inner" id="progressPercent">0%</div>
+                                    </div>
+                                    <div class="details">
+                                        <div class="stat"><span class="label">Active Course</span><span class="value" id="dashCourseName">—</span></div>
+                                        <div class="stat"><span class="label">Lessons Completed</span><span class="value" id="dashVideos">0 / 0</span></div>
+                                        <div class="stat"><span class="label">Assessments Done</span><span class="value" id="dashMcq">0 / 0</span></div>
+                                        <div class="stat"><span class="label">Materials Viewed</span><span class="value" id="dashMaterials">0 / 0</span></div>
+                                        <div class="stat"><span class="label">Offline Videos</span><span class="value" id="dashOffline">0 / 0</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dash-card" style="margin-top:20px;">
+                                <div class="card-title"><i class="fas fa-info-circle"></i> Course Information</div>
+                                <div class="course-info-list" id="courseInfoList">
+                                    <div class="item"><span class="label">Course Name</span><span class="value" id="infoCourseName">—</span></div>
+                                    <div class="item"><span class="label">Duration</span><span class="value" id="infoDuration">—</span></div>
+                                    <div class="item"><span class="label">Total Videos</span><span class="value" id="infoTotalVideos">—</span></div>
+                                    <div class="item"><span class="label">Total MCQ Questions</span><span class="value" id="infoTotalMcq">—</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="dash-card">
+                                <div class="card-title"><i class="fas fa-receipt"></i> Fee Status</div>
+                                <div class="fee-status-box" id="feeStatusBox">
+                                    <div class="fee-row"><span class="label">Total Fee</span><span class="value" id="feeTotal">—</span></div>
+                                    <div class="fee-row"><span class="label">Paid Amount</span><span class="value paid" id="feePaid">—</span></div>
+                                    <div class="fee-row"><span class="label">Pending Amount</span><span class="value pending" id="feePending">—</span></div>
+                                    <div class="fee-row" style="border-top:1px solid var(--border);padding-top:8px;margin-top:4px;">
+                                        <span class="label">Status</span>
+                                        <span class="value" id="feeStatusText" style="font-weight:700;">—</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dash-card" style="margin-top:20px;">
+                                <div class="card-title"><i class="fas fa-award"></i> Completion Status</div>
+                                <div id="completionStatusBox">
+                                    <p style="color:var(--slate);font-size:0.875rem;">Complete all video lessons and MCQ assessments to unlock your completion PIN.</p>
+                                    <div style="margin-top:12px;padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);display:flex;justify-content:space-between;font-size:0.875rem;">
+                                        <span style="color:var(--slate);">Current Progress</span>
+                                        <strong id="completionProgressText" style="color:var(--navy);">0%</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIDEOS PAGE -->
+                <div class="page" id="page-videos">
+                    <div class="section-header">
+                        <h2><i class="fas fa-play-circle"></i> Video Lessons</h2>
+                        <p>One lecture unlocks daily. Download eligible videos for offline viewing.</p>
+                    </div>
+                    <div class="video-grid" id="videoGrid"></div>
+                </div>
+
+                <!-- MATERIALS PAGE -->
+                <div class="page" id="page-materials">
+                    <div class="section-header">
+                        <h2><i class="fas fa-book-open"></i> Study Materials</h2>
+                        <p>Access notes, PDFs, and course reference resources.</p>
+                    </div>
+                    <div class="material-grid" id="materialGrid"></div>
+                </div>
+
+                <!-- MCQ PAGE -->
+                <div class="page" id="page-mcq">
+                    <div class="section-header">
+                        <h2><i class="fas fa-clipboard-check"></i> Assessments & MCQ Tests</h2>
+                        <p>Complete each module assessment to record your score and advance progress.</p>
+                    </div>
+                    <div class="mcq-container" id="mcqContainer"></div>
+                </div>
+
+                <!-- PROFILE PAGE -->
+                <div class="page" id="page-profile">
+                    <div class="section-header">
+                        <h2><i class="fas fa-user-circle"></i> My Profile</h2>
+                        <p>Your student identity, assigned course, and completion details.</p>
+                    </div>
+                    <div class="profile-grid">
+                        <div class="profile-card">
+                            <div class="label">Student Name</div>
+                            <div class="value" id="profileName">—</div>
+                            <div class="divider"></div>
+                            <div class="label">Student ID</div>
+                            <div class="value" id="profileId">—</div>
+                            <div class="divider"></div>
+                            <div class="label">Email</div>
+                            <div class="value" id="profileEmail">—</div>
+                            <div class="divider"></div>
+                            <div class="label">Phone</div>
+                            <div class="value" id="profilePhone">—</div>
+                        </div>
+                        <div class="profile-card">
+                            <div class="label">Assigned Course</div>
+                            <div class="value" id="profileCourse">—</div>
+                            <div class="divider"></div>
+                            <div class="label">Course Duration</div>
+                            <div class="value" id="profileDuration">—</div>
+                            <div class="divider"></div>
+                            <div class="label">Overall Progress</div>
+                            <div class="value" id="profileProgress">—</div>
+                            <div class="divider"></div>
+                            <div class="label">Completion PIN</div>
+                            <div class="value" id="profilePin" style="color:var(--navy);font-family:monospace;letter-spacing:0.1em;">—</div>
+                            <div style="margin-top:8px;font-size:0.78rem;color:var(--slate);">
+                                <i class="fas fa-info-circle"></i> PIN is revealed once all videos and assessments are complete.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== VIDEO PLAYER MODAL ===== -->
+    <div class="player-modal" id="playerModal">
+        <div class="player-container">
+            <button class="close-btn" id="playerCloseBtn" aria-label="Close player">×</button>
+            <div class="video-wrapper" id="videoWrapper">
+                <video id="videoPlayer" playsinline preload="metadata"></video>
+                <div class="video-error-overlay" id="videoErrorOverlay">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p id="videoErrorText">Failed to load video. Please check the file path.</p>
+                    <button class="retry-video-btn" id="videoRetryBtn">
+                        <i class="fas fa-sync"></i> Retry
+                    </button>
+                </div>
+                <div class="custom-controls" id="customControls">
+                    <div class="controls-row">
+                        <button class="ctrl-btn play-btn" id="playBtn" title="Play/Pause">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="ctrl-btn" id="muteBtn" title="Mute/Unmute">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <div class="volume-container">
+                            <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="1" />
+                        </div>
+                        <div class="progress-container">
+                            <span class="time-display" id="currentTimeDisplay">0:00</span>
+                            <input type="range" id="progressSlider" min="0" max="100" step="0.1" value="0" />
+                            <span class="time-display" id="durationDisplay">0:00</span>
+                        </div>
+                        <button class="ctrl-btn" id="fullscreenBtn" title="Fullscreen">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="video-info">
+                <span class="title" id="playerTitle">Video Title</span>
+                <span class="status" id="playerStatus">
+                    <span class="online-indicator"><i class="fas fa-wifi"></i> Online</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- SCRIPT — PRESERVED LMS LOGIC WITH MINOR UI SUPPORT HOOKS         -->
+    <!-- ================================================================ -->
+    <script>
+        // GLOBAL DATA STORE
+        let STUDENT_DATA = { students: [] };
+        let COURSE_DATA = { courses: [] };
+        const CACHE_NAME = 'lms-videos-cache-v1';
+
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const loadSpinner = document.getElementById('loadSpinner');
+        const loadTitle = document.getElementById('loadTitle');
+        const loadSub = document.getElementById('loadSub');
+        const loadError = document.getElementById('loadError');
+        const retryBtn = document.getElementById('retryBtn');
+
+        function showLoading(show, msg = 'Loading Data…', sub = 'Connecting to JSON files') {
+            if (show) {
+                loadingOverlay.classList.add('active');
+                loadSpinner.style.display = 'block';
+                loadTitle.textContent = msg;
+                loadSub.textContent = sub;
+                loadError.classList.remove('show');
+                retryBtn.style.display = 'none';
+            } else {
+                loadingOverlay.classList.remove('active');
+            }
+        }
+
+        function showLoadError() {
+            loadSpinner.style.display = 'none';
+            loadTitle.textContent = 'Could Not Load Data';
+            loadSub.textContent = 'Please check that the JSON files exist in the same folder.';
+            loadError.classList.add('show');
+            retryBtn.style.display = 'inline-block';
+        }
+
+        async function loadAllData() {
+            showLoading(true, 'Loading Data…', 'Fetching JSON files…');
+            try {
+                const [studentsRes, coursesRes, videosRes, materialsRes, mcqRes] = await Promise.all([
+                    fetch('students.json'),
+                    fetch('courses.json'),
+                    fetch('videos.json'),
+                    fetch('materials.json'),
+                    fetch('mcq.json')
+                ]);
+
+                if (!studentsRes.ok) throw new Error(`students.json: ${studentsRes.status}`);
+                if (!coursesRes.ok) throw new Error(`courses.json: ${coursesRes.status}`);
+                if (!videosRes.ok) throw new Error(`videos.json: ${videosRes.status}`);
+                if (!materialsRes.ok) throw new Error(`materials.json: ${materialsRes.status}`);
+                if (!mcqRes.ok) throw new Error(`mcq.json: ${mcqRes.status}`);
+
+                const studentsData = await studentsRes.json();
+                const coursesData = await coursesRes.json();
+                const videosData = await videosRes.json();
+                const materialsData = await materialsRes.json();
+                const mcqData = await mcqRes.json();
+
+                if (!Array.isArray(studentsData.students)) throw new Error('students.json must have a "students" array');
+                if (!Array.isArray(coursesData.courses)) throw new Error('courses.json must have a "courses" array');
+                if (!Array.isArray(videosData.videos)) throw new Error('videos.json must have a "videos" array');
+                if (!Array.isArray(materialsData.materials)) throw new Error('materials.json must have a "materials" array');
+                if (!Array.isArray(mcqData.mcq)) throw new Error('mcq.json must have a "mcq" array');
+
+                const courses = coursesData.courses.map(course => {
+                    const courseVideos = videosData.videos.filter(v => v.courseID === course.courseID);
+                    const courseMaterials = materialsData.materials.filter(m => m.courseID === course.courseID);
+                    const courseMcq = mcqData.mcq.filter(m => m.courseID === course.courseID);
+                    courseVideos.sort((a, b) => (a.order || 0) - (b.order || 0));
+                    return {
+                        ...course,
+                        totalVideos: course.totalVideos || courseVideos.length,
+                        totalMCQ: course.totalMCQ || courseMcq.length,
+                        videos: courseVideos,
+                        materials: courseMaterials,
+                        mcq: courseMcq
+                    };
+                });
+
+                STUDENT_DATA = studentsData;
+                COURSE_DATA = { courses };
+                showLoading(false);
+                return true;
+            } catch (err) {
+                console.error('Data loading error:', err);
+                showLoadError();
+                return false;
+            }
+        }
+
+        retryBtn.addEventListener('click', () => { loadAllData(); });
+
+        // OFFLINE VIDEO HELPERS
+        async function isVideoCached(videoUrl) {
+            if (!videoUrl || videoUrl === '#' || videoUrl.startsWith('https://www.youtube.com/')) return false;
+            if (videoUrl.startsWith('file://')) return false;
+            try {
+                const cache = await caches.open(CACHE_NAME);
+                const response = await cache.match(videoUrl);
+                return !!response;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function isLocalVideoFile(url) {
+            if (!url) return false;
+            return (url.startsWith('video/') ||
+                url.startsWith('./video/') ||
+                url.startsWith('../video/') ||
+                url.includes('.mp4') ||
+                url.includes('.webm') ||
+                url.includes('.ogg')) &&
+                !url.startsWith('http://') &&
+                !url.startsWith('https://');
+        }
+
+        async function downloadVideo(videoUrl, videoId, onProgress) {
+            if (!videoUrl || videoUrl === '#' || videoUrl.startsWith('https://www.youtube.com/')) {
+                throw new Error('This video cannot be downloaded for offline viewing.');
+            }
+            if (isLocalVideoFile(videoUrl) || videoUrl.startsWith('file://')) {
+                throw new Error('Local video files cannot be cached. Please serve the page from a web server to enable offline download.');
+            }
+            const response = await fetch(videoUrl);
+            if (!response.ok) throw new Error(`Failed to fetch video: ${response.status}`);
+            const contentLength = response.headers.get('content-length');
+            const total = contentLength ? parseInt(contentLength, 10) : 0;
+            const reader = response.body.getReader();
+            const chunks = [];
+            let loaded = 0;
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                chunks.push(value);
+                loaded += value.length;
+                if (total && onProgress) onProgress((loaded / total) * 100);
+            }
+
+            const blob = new Blob(chunks, { type: response.headers.get('content-type') || 'video/mp4' });
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(videoUrl, new Response(blob, {
+                headers: {
+                    'Content-Type': response.headers.get('content-type') || 'video/mp4',
+                    'Content-Length': blob.size.toString()
+                }
+            }));
+            return true;
+        }
+
+        async function getCachedVideoUrl(videoUrl) {
+            if (!videoUrl || videoUrl === '#' || videoUrl.startsWith('https://www.youtube.com/')) return null;
+            if (videoUrl.startsWith('file://') || isLocalVideoFile(videoUrl)) return null;
+            try {
+                const cache = await caches.open(CACHE_NAME);
+                const response = await cache.match(videoUrl);
+                if (response) return URL.createObjectURL(await response.blob());
+                return null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function getOfflineStatus(videoUrl) {
+            if (!videoUrl || videoUrl === '#' || videoUrl.startsWith('https://www.youtube.com/')) {
+                return { isOffline: false, reason: 'YouTube videos cannot be downloaded' };
+            }
+            if (videoUrl.startsWith('file://')) return { isOffline: false, reason: 'Local files cannot be cached' };
+            if (isLocalVideoFile(videoUrl)) return { isOffline: false, isLocal: true };
+            return { isOffline: await isVideoCached(videoUrl) };
+        }
+
+        async function deleteCachedVideo(videoUrl) {
+            if (!videoUrl || videoUrl === '#' || videoUrl.startsWith('https://www.youtube.com/')) return false;
+            if (videoUrl.startsWith('file://') || isLocalVideoFile(videoUrl)) return false;
+            try {
+                const cache = await caches.open(CACHE_NAME);
+                await cache.delete(videoUrl);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        // STATE
+        let currentStudent = null;
+        let currentCourseData = null;
+        let currentStudentData = null;
+        let completedVideoIds = [];
+        let mcqCompletedVideos = [];
+        let mcqAnswers = {};
+        let currentMcqVideo = null;
+        let currentPlayingVideo = null;
+        let currentPlayingUrl = null;
+        let isPlayerVisible = false;
+
+        // DOM REFS
+        const loginPage = document.getElementById('loginPage');
+        const appContainer = document.getElementById('appContainer');
+        const loginForm = document.getElementById('loginForm');
+        const loginError = document.getElementById('loginError');
+        const loginStudentId = document.getElementById('loginStudentId');
+        const loginPassword = document.getElementById('loginPassword');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const toast = document.getElementById('toast');
+
+        const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const appSidebar = document.getElementById('appSidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const pageHeadingTitle = document.getElementById('pageHeadingTitle');
+
+        const playerModal = document.getElementById('playerModal');
+        const playerVideo = document.getElementById('videoPlayer');
+        const playerTitle = document.getElementById('playerTitle');
+        const playerStatus = document.getElementById('playerStatus');
+        const playBtn = document.getElementById('playBtn');
+        const muteBtn = document.getElementById('muteBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const progressSlider = document.getElementById('progressSlider');
+        const currentTimeDisplay = document.getElementById('currentTimeDisplay');
+        const durationDisplay = document.getElementById('durationDisplay');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        const closeBtn = document.getElementById('playerCloseBtn');
+        const videoWrapper = document.getElementById('videoWrapper');
+        const videoErrorOverlay = document.getElementById('videoErrorOverlay');
+        const videoErrorText = document.getElementById('videoErrorText');
+        const videoRetryBtn = document.getElementById('videoRetryBtn');
+
+        // UI HELPERS (Password Toggle & Mobile Drawer)
+        togglePasswordBtn.addEventListener('click', () => {
+            const isHidden = loginPassword.type === 'password';
+            loginPassword.type = isHidden ? 'text' : 'password';
+            togglePasswordBtn.innerHTML = isHidden ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+        });
+
+        function closeMobileSidebar() {
+            appSidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+        }
+        mobileMenuBtn.addEventListener('click', () => {
+            appSidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('active');
+        });
+        sidebarOverlay.addEventListener('click', closeMobileSidebar);
+
+        function showToast(message, type = 'info') {
+            toast.textContent = message;
+            toast.className = 'toast show';
+            if (type === 'success') toast.classList.add('success');
+            if (type === 'error') toast.classList.add('error');
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => { toast.classList.remove('show'); }, 4000);
+        }
+
+        function getToday() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        function isVideoUnlocked(video) {
+            if (completedVideoIds.includes(video.videoID)) return true;
+            if (currentStudentData && currentStudentData.startDate) {
+                const start = new Date(currentStudentData.startDate);
+                const unlock = new Date(start);
+                unlock.setDate(unlock.getDate() + (video.order || 1) - 1);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                unlock.setHours(0, 0, 0, 0);
+                return today >= unlock;
+            }
+            const today = getToday();
+            return video.unlockDate && video.unlockDate <= today;
+        }
+
+        function calculateProgress() {
+            if (!currentCourseData) return 0;
+            const totalVideos = currentCourseData.videos.length;
+            const totalMaterials = currentCourseData.materials.length;
+            if (totalVideos === 0 && totalMaterials === 0) return 0;
+
+            const videoDone = totalVideos > 0 ? completedVideoIds.length / totalVideos : 0;
+            const mcqDone = totalVideos > 0 ? mcqCompletedVideos.length / totalVideos : 0;
+            const viewedMaterials = JSON.parse(localStorage.getItem('viewedMaterials_' + currentStudentData.studentID) || '[]');
+            const materialDone = totalMaterials > 0 ? viewedMaterials.length / totalMaterials : 0;
+            return Math.min(Math.round((videoDone * 0.4 + mcqDone * 0.4 + materialDone * 0.2) * 100), 100);
+        }
+
+        function isCourseComplete() {
+            if (!currentCourseData) return false;
+            const totalVideos = currentCourseData.videos.length;
+            return completedVideoIds.length === totalVideos && mcqCompletedVideos.length === totalVideos;
+        }
+
+        function loadStudentData(studentId) {
+            return STUDENT_DATA.students.find(s => s.studentID === studentId) || null;
+        }
+
+        function loadCourseData(courseId) {
+            return COURSE_DATA.courses.find(c => c.courseID === courseId) || null;
+        }
+
+        async function getOfflineCount() {
+            if (!currentCourseData) return 0;
+            let count = 0;
+            for (const video of currentCourseData.videos) {
+                const status = await getOfflineStatus(video.videoURL);
+                if (status.isOffline) count++;
+            }
+            return count;
+        }
+
+        // PLAYER CONTROLS
+        function formatTime(seconds) {
+            if (isNaN(seconds) || !isFinite(seconds)) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function updatePlayerUI() {
+            if (!playerVideo) return;
+            const duration = playerVideo.duration || 0;
+            const current = playerVideo.currentTime || 0;
+            progressSlider.value = duration ? (current / duration) * 100 : 0;
+            currentTimeDisplay.textContent = formatTime(current);
+            durationDisplay.textContent = formatTime(duration);
+            playBtn.innerHTML = playerVideo.paused ? '<i class="fas fa-play"></i>' : '<i class="fas fa-pause"></i>';
+        }
+
+        function setupPlayerControls() {
+            playBtn.addEventListener('click', () => {
+                if (playerVideo.paused) playerVideo.play().catch(() => {});
+                else playerVideo.pause();
+            });
+            playerVideo.addEventListener('play', updatePlayerUI);
+            playerVideo.addEventListener('pause', updatePlayerUI);
+            playerVideo.addEventListener('timeupdate', updatePlayerUI);
+            playerVideo.addEventListener('loadedmetadata', updatePlayerUI);
+
+            progressSlider.addEventListener('input', () => {
+                playerVideo.currentTime = (progressSlider.value / 100) * (playerVideo.duration || 0);
+            });
+            volumeSlider.addEventListener('input', () => {
+                playerVideo.volume = parseFloat(volumeSlider.value);
+                muteBtn.innerHTML = playerVideo.volume === 0 ? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>';
+            });
+            muteBtn.addEventListener('click', () => {
+                if (playerVideo.volume > 0) {
+                    playerVideo.volume = 0;
+                    volumeSlider.value = 0;
+                    muteBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                } else {
+                    playerVideo.volume = 1;
+                    volumeSlider.value = 1;
+                    muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                }
+            });
+            fullscreenBtn.addEventListener('click', () => {
+                if (!document.fullscreenElement) videoWrapper.requestFullscreen?.() || videoWrapper.webkitRequestFullscreen?.();
+                else document.exitFullscreen?.() || document.webkitExitFullscreen?.();
+            });
+            closeBtn.addEventListener('click', closePlayer);
+            playerModal.addEventListener('click', e => { if (e.target === playerModal) closePlayer(); });
+
+            document.addEventListener('keydown', e => {
+                if (!isPlayerVisible) return;
+                if (e.key === 'Escape') closePlayer();
+                if (e.key === ' ') { e.preventDefault(); playBtn.click(); }
+                if (e.key === 'f' || e.key === 'F') fullscreenBtn.click();
+                if (e.key === 'ArrowRight') playerVideo.currentTime = Math.min(playerVideo.currentTime + 10, playerVideo.duration || 0);
+                if (e.key === 'ArrowLeft') playerVideo.currentTime = Math.max(playerVideo.currentTime - 10, 0);
+            });
+
+            let controlsTimeout;
+            videoWrapper.addEventListener('mousemove', () => {
+                videoWrapper.classList.add('show-controls');
+                clearTimeout(controlsTimeout);
+                controlsTimeout = setTimeout(() => videoWrapper.classList.remove('show-controls'), 3000);
+            });
+            videoWrapper.addEventListener('mouseleave', () => {
+                clearTimeout(controlsTimeout);
+                videoWrapper.classList.remove('show-controls');
+            });
+
+            playerVideo.addEventListener('error', () => {
+                const error = playerVideo.error;
+                let msg = 'Failed to load video.';
+                if (error) {
+                    if (error.code === 1) msg = 'The video file was not found or is in an unsupported format.';
+                    else if (error.code === 2) msg = 'Network error while loading the video.';
+                    else if (error.code === 3) msg = 'The video file is corrupted or incomplete.';
+                    else if (error.code === 4) msg = 'The video format is not supported by your browser.';
+                }
+                videoErrorText.textContent = msg + ' Please check that the file exists at: ' + playerVideo.src;
+                videoErrorOverlay.classList.add('show');
+                showToast(msg, 'error');
+            });
+
+            videoRetryBtn.addEventListener('click', () => {
+                videoErrorOverlay.classList.remove('show');
+                if (playerVideo.src) {
+                    playerVideo.load();
+                    playerVideo.play().catch(() => {});
+                }
+            });
+            playerVideo.addEventListener('canplay', () => videoErrorOverlay.classList.remove('show'));
+            playerVideo.addEventListener('loadeddata', () => videoErrorOverlay.classList.remove('show'));
+        }
+
+        async function openPlayer(videoId, videoUrl, videoTitle) {
+            videoErrorOverlay.classList.remove('show');
+            try {
+                const status = await getOfflineStatus(videoUrl);
+                let src = videoUrl;
+                if (isLocalVideoFile(videoUrl)) {
+                    playerStatus.innerHTML = `<span class="online-indicator"><i class="fas fa-file-video"></i> Local File</span>`;
+                } else if (status.isOffline) {
+                    const cachedUrl = await getCachedVideoUrl(videoUrl);
+                    if (cachedUrl) {
+                        src = cachedUrl;
+                        playerStatus.innerHTML = `<span class="offline-indicator"><i class="fas fa-check-circle"></i> Offline</span>`;
+                    } else {
+                        playerStatus.innerHTML = `<span class="online-indicator"><i class="fas fa-wifi"></i> Online</span>`;
+                    }
+                } else {
+                    playerStatus.innerHTML = `<span class="online-indicator"><i class="fas fa-wifi"></i> Online</span>`;
+                }
+
+                playerVideo.src = src;
+                playerVideo.load();
+                playerTitle.textContent = videoTitle || 'Video Lecture';
+                currentPlayingVideo = videoId;
+                currentPlayingUrl = videoUrl;
+                playerModal.classList.add('active');
+                isPlayerVisible = true;
+
+                await new Promise(resolve => {
+                    if (playerVideo.readyState >= 2) resolve();
+                    else {
+                        playerVideo.addEventListener('canplay', resolve, { once: true });
+                        playerVideo.addEventListener('loadeddata', resolve, { once: true });
+                        setTimeout(resolve, 5000);
+                    }
+                });
+                await playerVideo.play().catch(() => {});
+                updatePlayerUI();
+            } catch (err) {
+                videoErrorText.textContent = 'Could not play video: ' + err.message;
+                videoErrorOverlay.classList.add('show');
+                showToast('Could not play video. ' + err.message, 'error');
+            }
+        }
+
+        function closePlayer() {
+            if (playerVideo) playerVideo.pause();
+            playerModal.classList.remove('active');
+            isPlayerVisible = false;
+            currentPlayingVideo = null;
+            if (currentPlayingUrl && currentPlayingUrl.startsWith('blob:')) {
+                try { URL.revokeObjectURL(currentPlayingUrl); } catch (e) {}
+            }
+            currentPlayingUrl = null;
+            videoErrorOverlay.classList.remove('show');
+        }
+
+        // RENDER FUNCTIONS
+        async function renderVideos() {
+            const grid = document.getElementById('videoGrid');
+            if (!currentCourseData) {
+                grid.innerHTML = '<p style="color:var(--slate);">No videos available.</p>';
+                return;
+            }
+            const sorted = [...currentCourseData.videos].sort((a, b) => (a.order || 0) - (b.order || 0));
+            let html = '';
+
+            for (const video of sorted) {
+                const isCompleted = completedVideoIds.includes(video.videoID);
+                const isUnlocked = isVideoUnlocked(video);
+                const canWatch = isUnlocked || isCompleted;
+                const offlineStatus = await getOfflineStatus(video.videoURL);
+                const isOffline = offlineStatus.isOffline;
+                const isLocal = isLocalVideoFile(video.videoURL);
+
+                let statusClass = 'locked';
+                let statusText = 'Locked';
+                if (isCompleted) { statusClass = 'completed'; statusText = 'Completed'; }
+                else if (isUnlocked) { statusClass = 'unlocked'; statusText = 'Available'; }
+
+                const isDownloadable = isUnlocked && !isOffline && !isLocal && video.videoURL &&
+                    !video.videoURL.startsWith('https://www.youtube.com/') &&
+                    !video.videoURL.startsWith('file://');
+
+                html += `
+                    <div class="video-card" data-video-id="${video.videoID}">
+                        <div class="thumb">
+                            <div class="play-icon"><i class="fas fa-play-circle"></i></div>
+                            <div class="video-number">Lesson ${video.order || 0}</div>
+                            <div class="lock-icon">${isCompleted ? '<i class="fas fa-check-circle" style="color:#6CE0AE;"></i>' : (isUnlocked ? '<i class="fas fa-unlock" style="color:var(--gold);"></i>' : '<i class="fas fa-lock"></i>')}</div>
+                            ${isLocal ? '<div class="offline-badge show"><i class="fas fa-folder"></i> Local</div>' : ''}
+                            ${isOffline ? '<div class="offline-badge show"><i class="fas fa-check-circle"></i> Offline</div>' : ''}
+                            <div class="status-badge ${statusClass}">${statusText}</div>
+                        </div>
+                        <div class="info">
+                            <h4>${video.title}</h4>
+                            <p>${video.description || 'Course video lecture'}</p>
+                            ${isLocal ? `<p style="font-size:0.72rem;color:var(--success);margin-bottom:10px;"><i class="fas fa-check-circle"></i> Local file: ${video.videoURL}</p>` : ''}
+                            <div class="actions">
+                                <button class="btn-sm watch" ${!canWatch ? 'disabled' : ''} data-video-id="${video.videoID}" data-video-url="${video.videoURL || '#'}">
+                                    <i class="fas fa-play"></i> Watch
+                                </button>
+                                ${!isCompleted && isUnlocked ? `<button class="btn-sm complete" data-video-id="${video.videoID}"><i class="fas fa-check"></i> Mark Complete</button>` : ''}
+                                ${isCompleted ? `<button class="btn-sm done" disabled><i class="fas fa-check-circle"></i> Completed</button>` : ''}
+                                ${isDownloadable ? `<button class="btn-sm download-btn" data-video-id="${video.videoID}" data-video-url="${video.videoURL}"><i class="fas fa-download"></i> Download</button>` : ''}
+                                ${isOffline ? `<button class="btn-sm download-btn downloaded" data-video-id="${video.videoID}" data-video-url="${video.videoURL}"><i class="fas fa-check"></i> Downloaded</button>` : ''}
+                                ${isLocal && !isCompleted ? `<button class="btn-sm complete" data-video-id="${video.videoID}"><i class="fas fa-check"></i> Mark Complete</button>` : ''}
+                            </div>
+                            <div class="download-progress-bar" id="progress-${video.videoID}">
+                                <div class="fill" id="progress-fill-${video.videoID}"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            grid.innerHTML = html;
+
+            grid.querySelectorAll('.btn-sm.watch').forEach(btn => {
+                btn.addEventListener('click', async function() {
+                    const video = currentCourseData.videos.find(v => v.videoID === this.dataset.videoId);
+                    if (video) await openPlayer(this.dataset.videoId, this.dataset.videoUrl, video.title);
+                });
+            });
+
+            grid.querySelectorAll('.btn-sm.complete').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const videoId = this.dataset.videoId;
+                    if (!completedVideoIds.includes(videoId)) {
+                        completedVideoIds.push(videoId);
+                        localStorage.setItem('completedVideos_' + currentStudentData.studentID, JSON.stringify(completedVideoIds));
+                        currentStudentData.completedVideos = completedVideoIds;
+                        currentStudentData.courseProgress = calculateProgress();
+                        const studentIdx = STUDENT_DATA.students.findIndex(s => s.studentID === currentStudentData.studentID);
+                        if (studentIdx !== -1) {
+                            STUDENT_DATA.students[studentIdx].completedVideos = completedVideoIds;
+                            STUDENT_DATA.students[studentIdx].courseProgress = currentStudentData.courseProgress;
+                        }
+                        showToast('Video marked as complete.', 'success');
+                        renderVideos();
+                        updateDashboard();
+                        updateProfile();
+                        checkCompletion();
+                    }
+                });
+            });
+
+            grid.querySelectorAll('.btn-sm.download-btn:not(.downloaded)').forEach(btn => {
+                btn.addEventListener('click', async function() {
+                    const videoId = this.dataset.videoId;
+                    const videoUrl = this.dataset.videoUrl;
+                    const progressBar = document.getElementById(`progress-${videoId}`);
+                    const progressFill = document.getElementById(`progress-fill-${videoId}`);
+
+                    if (!videoUrl || videoUrl === '#' || videoUrl.startsWith('https://www.youtube.com/')) {
+                        showToast('This video cannot be downloaded.', 'error');
+                        return;
+                    }
+                    if (isLocalVideoFile(videoUrl)) {
+                        showToast('Local files cannot be downloaded. Please serve from a web server.', 'error');
+                        return;
+                    }
+
+                    this.disabled = true;
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
+                    progressBar.classList.add('active');
+
+                    try {
+                        await downloadVideo(videoUrl, videoId, percent => {
+                            progressFill.style.width = percent + '%';
+                            this.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${Math.round(percent)}%`;
+                        });
+                        progressFill.style.width = '100%';
+                        this.innerHTML = '<i class="fas fa-check"></i> Downloaded';
+                        this.classList.add('downloaded');
+                        this.disabled = false;
+                        showToast('Video downloaded for offline viewing.', 'success');
+                        renderVideos();
+                        updateDashboard();
+                    } catch (err) {
+                        this.innerHTML = '<i class="fas fa-download"></i> Retry';
+                        this.disabled = false;
+                        progressBar.classList.remove('active');
+                        showToast('Download failed: ' + err.message, 'error');
+                    }
+                });
+            });
+
+            grid.querySelectorAll('.btn-sm.download-btn.downloaded').forEach(btn => {
+                btn.addEventListener('click', async function() {
+                    const video = currentCourseData.videos.find(v => v.videoID === this.dataset.videoId);
+                    if (confirm(`Remove "${video?.title || 'video'}" from offline storage?`)) {
+                        const deleted = await deleteCachedVideo(this.dataset.videoUrl);
+                        if (deleted) {
+                            showToast('Video removed from offline storage.', 'info');
+                            renderVideos();
+                            updateDashboard();
+                        } else {
+                            showToast('Could not remove video.', 'error');
+                        }
+                    }
+                });
+            });
+        }
+
+        function renderMaterials() {
+            const grid = document.getElementById('materialGrid');
+            if (!currentCourseData) {
+                grid.innerHTML = '<p style="color:var(--slate);">No study materials available.</p>';
+                return;
+            }
+            const viewedMaterials = JSON.parse(localStorage.getItem('viewedMaterials_' + currentStudentData.studentID) || '[]');
+            let html = '';
+            currentCourseData.materials.forEach(mat => {
+                const isViewed = viewedMaterials.includes(mat.id);
+                const fileIcon = mat.type === 'PDF' ? 'file-pdf' :
+                    (mat.type === 'DOC' || mat.type === 'DOCX') ? 'file-word' :
+                    (mat.type === 'XLSX' || mat.type === 'XLS') ? 'file-excel' : 'file-alt';
+                html += `
+                    <div class="material-card">
+                        <div class="icon"><i class="fas fa-${fileIcon}"></i></div>
+                        <h4>${mat.title}</h4>
+                        <p>${mat.type || 'Resource'} · ${isViewed ? 'Viewed' : 'Available'}</p>
+                        <button class="btn-outline material-view-btn" data-material-id="${mat.id}" ${isViewed ? 'disabled' : ''}>
+                            <i class="fas fa-${isViewed ? 'check' : 'download'}"></i> ${isViewed ? 'Viewed' : 'Open / Download'}
+                        </button>
+                    </div>
+                `;
+            });
+            grid.innerHTML = html;
+
+            grid.querySelectorAll('.material-view-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.dataset.materialId;
+                    const viewed = JSON.parse(localStorage.getItem('viewedMaterials_' + currentStudentData.studentID) || '[]');
+                    if (!viewed.includes(id)) {
+                        viewed.push(id);
+                        localStorage.setItem('viewedMaterials_' + currentStudentData.studentID, JSON.stringify(viewed));
+                        currentStudentData.courseProgress = calculateProgress();
+                        const studentIdx = STUDENT_DATA.students.findIndex(s => s.studentID === currentStudentData.studentID);
+                        if (studentIdx !== -1) STUDENT_DATA.students[studentIdx].courseProgress = currentStudentData.courseProgress;
+                        showToast('Material marked as viewed.', 'success');
+                        renderMaterials();
+                        updateDashboard();
+                        updateProfile();
+                        checkCompletion();
+                    }
+                });
+            });
+        }
+
+        function renderMCQ() {
+            const container = document.getElementById('mcqContainer');
+            if (!currentCourseData) {
+                container.innerHTML = '<p style="color:var(--slate);">No MCQ tests available.</p>';
+                return;
+            }
+            const allMcqs = currentCourseData.mcq || [];
+            if (allMcqs.length === 0) {
+                container.innerHTML = '<p style="color:var(--slate);">No MCQ questions for this course.</p>';
+                return;
+            }
+
+            const grouped = {};
+            allMcqs.forEach(q => {
+                const vid = q.videoID || 'general';
+                if (!grouped[vid]) grouped[vid] = [];
+                grouped[vid].push(q);
+            });
+
+            if (currentMcqVideo && grouped[currentMcqVideo]) {
+                renderMcqTest(container, currentMcqVideo, grouped[currentMcqVideo]);
+                return;
+            }
+
+            const sortedVideos = [...currentCourseData.videos].sort((a, b) => (a.order || 0) - (b.order || 0));
+            let html = `<div class="video-grid">`;
+            sortedVideos.forEach(video => {
+                const vid = video.videoID;
+                const hasMcq = !!grouped[vid];
+                const isCompleted = mcqCompletedVideos.includes(vid);
+
+                html += `
+                    <div class="video-card">
+                        <div class="thumb" style="min-height:110px;">
+                            <div class="play-icon"><i class="fas fa-clipboard-check"></i></div>
+                            <div class="video-number">${hasMcq ? grouped[vid].length + ' Questions' : 'No Questions'}</div>
+                            <div class="status-badge ${isCompleted ? 'completed' : 'unlocked'}">
+                                ${isCompleted ? 'Completed' : (hasMcq ? 'Ready' : 'N/A')}
+                            </div>
+                        </div>
+                        <div class="info">
+                            <h4>${video.title}</h4>
+                            <p>Module assessment covering lecture concepts.</p>
+                            <div class="actions">
+                                <button class="btn-sm watch" ${!hasMcq || isCompleted ? 'disabled' : ''} onclick="startMcqTest('${vid}')">
+                                    <i class="fas fa-${isCompleted ? 'check-circle' : 'play'}"></i> ${isCompleted ? 'Completed' : 'Take Test'}
+                                </button>
+                                ${isCompleted ? `<button class="btn-sm complete" onclick="startMcqTest('${vid}')">Review Results</button>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function startMcqTest(videoId) {
+            currentMcqVideo = videoId;
+            renderMCQ();
+        }
+
+        function renderMcqTest(container, videoId, questions) {
+            const isCompleted = mcqCompletedVideos.includes(videoId);
+            if (isCompleted) {
+                let correctCount = 0;
+                const answers = mcqAnswers[videoId] || {};
+                questions.forEach(q => { if (answers[q.id] === q.correct) correctCount++; });
+                container.innerHTML = `
+                    <div class="dash-card" style="text-align:center;border-color:var(--success);margin-bottom:20px;">
+                        <div style="font-size:2.2rem;color:var(--success);margin-bottom:6px;"><i class="fas fa-check-circle"></i></div>
+                        <h3 style="font-size:1.25rem;font-weight:700;color:var(--navy);">Assessment Completed</h3>
+                        <p style="color:var(--slate);font-size:0.9rem;">You scored <strong>${correctCount}</strong> out of <strong>${questions.length}</strong>.</p>
+                        <button class="btn-secondary" onclick="currentMcqVideo=null;renderMCQ();" style="margin-top:14px;">
+                            <i class="fas fa-arrow-left"></i> Back to Assessments
+                        </button>
+                    </div>
+                    <div>
+                        ${questions.map((q, idx) => {
+                            const ans = answers[q.id];
+                            return `
+                                <div class="mcq-question">
+                                    <div class="q-text">${idx + 1}. ${q.question}</div>
+                                    <div class="options">
+                                        ${q.options.map((opt, oi) => {
+                                            const isCorrect = oi === q.correct;
+                                            const isSelected = ans === oi;
+                                            let cls = 'disabled';
+                                            if (isCorrect) cls += ' correct';
+                                            if (isSelected && !isCorrect) cls += ' wrong';
+                                            return `<label class="${cls}">${opt}</label>`;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+                return;
+            }
+
+            if (!mcqAnswers[videoId]) mcqAnswers[videoId] = {};
+            const allAnswered = questions.every(q => mcqAnswers[videoId][q.id] !== undefined);
+
+            let html = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+                    <h3 style="font-size:1.05rem;font-weight:700;color:var(--navy);">Assessment · Video ${videoId}</h3>
+                    <button class="btn-secondary" onclick="currentMcqVideo=null;renderMCQ();">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                </div>
+            `;
+
+            questions.forEach((q, idx) => {
+                const selected = mcqAnswers[videoId][q.id];
+                html += `
+                    <div class="mcq-question" data-qid="${q.id}">
+                        <div class="q-text">${idx + 1}. ${q.question}</div>
+                        <div class="options">
+                            ${q.options.map((opt, oi) => `
+                                <label class="${selected === oi ? 'selected' : ''}">
+                                    <input type="radio" name="mcq_${videoId}_${q.id}" value="${oi}" ${selected === oi ? 'checked' : ''} />
+                                    ${opt}
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `
+                <div class="mcq-submit-area">
+                    <button class="btn-primary" id="submitMcqBtn" ${!allAnswered ? 'disabled' : ''}>
+                        <i class="fas fa-paper-plane"></i> Submit Assessment
+                    </button>
+                </div>
+                <div class="mcq-result" id="mcqResult"></div>
+            `;
+            container.innerHTML = html;
+
+            container.querySelectorAll('.mcq-question input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const [, vid, qid] = this.name.split('_');
+                    if (!mcqAnswers[vid]) mcqAnswers[vid] = {};
+                    mcqAnswers[vid][qid] = parseInt(this.value);
+                    this.closest('.options').querySelectorAll('label').forEach(l => l.classList.remove('selected'));
+                    this.closest('label').classList.add('selected');
+                    const submitBtn = document.getElementById('submitMcqBtn');
+                    if (submitBtn) submitBtn.disabled = !questions.every(q => mcqAnswers[vid][q.id] !== undefined);
+                });
+            });
+
+            const submitBtn = document.getElementById('submitMcqBtn');
+            if (submitBtn) {
+                submitBtn.addEventListener('click', function() {
+                    if (this.disabled) return;
+                    let correct = 0;
+                    questions.forEach(q => {
+                        const ans = mcqAnswers[videoId] && mcqAnswers[videoId][q.id];
+                        if (ans === q.correct) correct++;
+                        const qDiv = container.querySelector(`.mcq-question[data-qid="${q.id}"]`);
+                        if (qDiv) {
+                            qDiv.querySelectorAll('.options label').forEach((label, idx) => {
+                                label.classList.add('disabled');
+                                if (idx === q.correct) label.classList.add('correct');
+                                if (idx === ans && idx !== q.correct) label.classList.add('wrong');
+                            });
+                        }
+                    });
+
+                    if (!mcqCompletedVideos.includes(videoId)) {
+                        mcqCompletedVideos.push(videoId);
+                        localStorage.setItem('mcqCompletedVideos_' + currentStudentData.studentID, JSON.stringify(mcqCompletedVideos));
+                    }
+                    localStorage.setItem('mcqAnswers_' + currentStudentData.studentID + '_' + videoId, JSON.stringify(mcqAnswers[videoId]));
+
+                    const resultDiv = document.getElementById('mcqResult');
+                    if (resultDiv) {
+                        resultDiv.classList.add('show');
+                        resultDiv.innerHTML = `
+                            <div class="score"><span>${correct}</span> / ${questions.length}</div>
+                            <div class="msg">${correct === questions.length ? 'Excellent score.' : 'Assessment submitted. Review the answers above.'}</div>
+                        `;
+                    }
+                    this.disabled = true;
+                    this.innerHTML = '<i class="fas fa-check"></i> Submitted';
+                    showToast('MCQ test for video ' + videoId + ' submitted.', 'success');
+                    updateDashboard();
+                    updateProfile();
+                    checkCompletion();
+                    setTimeout(() => { currentMcqVideo = null; renderMCQ(); }, 1500);
+                });
+            }
+        }
+
+        async function updateDashboard() {
+            if (!currentStudentData || !currentCourseData) return;
+            const progress = calculateProgress();
+            document.getElementById('progressPercent').textContent = progress + '%';
+            document.getElementById('progressRing').style.background = `conic-gradient(var(--navy) ${progress}%, var(--border) ${progress}%)`;
+
+            document.getElementById('dashCourseName').textContent = currentCourseData.courseName || '—';
+            document.getElementById('dashVideos').textContent = `${completedVideoIds.length} / ${currentCourseData.videos.length}`;
+            document.getElementById('dashMcq').textContent = `${mcqCompletedVideos.length} / ${currentCourseData.videos.length}`;
+            const viewedMaterials = JSON.parse(localStorage.getItem('viewedMaterials_' + currentStudentData.studentID) || '[]');
+            document.getElementById('dashMaterials').textContent = `${viewedMaterials.length} / ${currentCourseData.materials.length}`;
+            document.getElementById('dashOffline').textContent = `${await getOfflineCount()} / ${currentCourseData.videos.length}`;
+
+            document.getElementById('infoCourseName').textContent = currentCourseData.courseName || '—';
+            document.getElementById('infoDuration').textContent = currentCourseData.duration || '—';
+            document.getElementById('infoTotalVideos').textContent = currentCourseData.videos.length;
+            document.getElementById('infoTotalMcq').textContent = currentCourseData.mcq.length;
+
+            document.getElementById('feeTotal').textContent = `₹${currentStudentData.totalFee || 0}`;
+            document.getElementById('feePaid').textContent = `₹${currentStudentData.paidAmount || 0}`;
+            document.getElementById('feePending').textContent = `₹${currentStudentData.pendingAmount || 0}`;
+            const statusText = document.getElementById('feeStatusText');
+            if (currentStudentData.feeStatus === 'paid') { statusText.textContent = 'Paid'; statusText.style.color = 'var(--success)'; }
+            else if (currentStudentData.feeStatus === 'partial') { statusText.textContent = 'Partial'; statusText.style.color = 'var(--warning)'; }
+            else { statusText.textContent = 'Pending'; statusText.style.color = 'var(--danger)'; }
+
+            document.getElementById('completionProgressText').textContent = progress + '%';
+            if (isCourseComplete()) {
+                document.getElementById('completionStatusBox').innerHTML = `
+                    <div style="background:var(--success-soft);border-radius:var(--radius-sm);padding:14px 16px;border:1px solid var(--success);">
+                        <p style="font-weight:700;color:var(--success);font-size:0.95rem;"><i class="fas fa-award"></i> Course Completed</p>
+                        <p style="font-size:0.85rem;color:var(--navy);margin-top:4px;">
+                            Completion PIN: <strong style="font-family:monospace;letter-spacing:0.12em;">${currentStudentData.completionPIN || '—'}</strong>
+                        </p>
+                        <p style="font-size:0.78rem;color:var(--slate);margin-top:6px;">Share this PIN with the institute to receive your certificate.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function updateProfile() {
+            if (!currentStudentData || !currentCourseData) return;
+            document.getElementById('profileName').textContent = currentStudentData.studentName || '—';
+            document.getElementById('profileId').textContent = currentStudentData.studentID || '—';
+            document.getElementById('profileEmail').textContent = currentStudentData.email || '—';
+            document.getElementById('profilePhone').textContent = currentStudentData.phone || '—';
+            document.getElementById('profileCourse').textContent = currentCourseData.courseName || '—';
+            document.getElementById('profileDuration').textContent = currentCourseData.duration || '—';
+            document.getElementById('profileProgress').textContent = calculateProgress() + '%';
+            document.getElementById('profilePin').textContent = isCourseComplete() ? (currentStudentData.completionPIN || '—') : 'Not yet available';
+        }
+
+        function checkCompletion() {
+            if (isCourseComplete() && !localStorage.getItem('completionNotified_' + currentStudentData.studentID)) {
+                localStorage.setItem('completionNotified_' + currentStudentData.studentID, 'true');
+                showToast('Congratulations! You have completed the course.', 'success');
+                updateDashboard();
+                updateProfile();
+                const completionBox = document.createElement('div');
+                completionBox.className = 'completion-box';
+                completionBox.innerHTML = `
+                    <div class="big-icon"><i class="fas fa-award"></i></div>
+                    <h2>Course Completed</h2>
+                    <p style="color:var(--slate);font-size:0.9rem;">Your completion PIN is:</p>
+                    <div class="pin-display">${currentStudentData.completionPIN || '—'}</div>
+                    <p class="note">Certificate will be issued by ARADHYANTA INSTITUTIONS after verification of your completion PIN.</p>
+                `;
+                const dashPage = document.getElementById('page-dashboard');
+                const existing = dashPage.querySelector('.completion-box');
+                if (existing) existing.remove();
+                dashPage.appendChild(completionBox);
+            }
+        }
+
+        // NAVIGATION
+        const PAGE_TITLES = {
+            notice: 'Announcements',
+            dashboard: 'Overview',
+            videos: 'Video Lessons',
+            materials: 'Study Materials',
+            mcq: 'Assessments',
+            profile: 'My Profile'
+        };
+
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById('page-' + pageId);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.app-nav .nav-btn').forEach(b => b.classList.remove('active'));
+            const btn = document.querySelector(`.app-nav .nav-btn[data-page="${pageId}"]`);
+            if (btn) btn.classList.add('active');
+
+            if (pageHeadingTitle && PAGE_TITLES[pageId]) pageHeadingTitle.textContent = PAGE_TITLES[pageId];
+            closeMobileSidebar();
+
+            if (pageId === 'videos') renderVideos();
+            if (pageId === 'materials') renderMaterials();
+            if (pageId === 'mcq') renderMCQ();
+            if (pageId === 'dashboard') updateDashboard();
+            if (pageId === 'profile') updateProfile();
+        }
+
+        // LOGIN
+        function handleLogin(e) {
+            e.preventDefault();
+            const id = loginStudentId.value.trim();
+            const pass = loginPassword.value.trim();
+
+            if (!id || !pass) {
+                loginError.textContent = 'Please enter both Student ID and Password.';
+                loginError.classList.add('show');
+                return;
+            }
+            const student = loadStudentData(id);
+            if (!student || student.password !== pass) {
+                loginError.textContent = 'Invalid Student ID or Password';
+                loginError.classList.add('show');
+                return;
+            }
+
+            loginError.classList.remove('show');
+            currentStudentData = student;
+            currentStudent = student.studentName;
+            currentCourseData = loadCourseData(student.assignedCourseID);
+
+            if (!currentCourseData) {
+                showToast('No course found for this student.', 'error');
+                return;
+            }
+
+            const savedVideos = localStorage.getItem('completedVideos_' + student.studentID);
+            completedVideoIds = savedVideos ? JSON.parse(savedVideos) : (student.completedVideos || []);
+            student.completedVideos = completedVideoIds;
+
+            const savedMcqVideos = localStorage.getItem('mcqCompletedVideos_' + student.studentID);
+            mcqCompletedVideos = savedMcqVideos ? JSON.parse(savedMcqVideos) : (student.completedMCQVideos || []);
+            student.completedMCQVideos = mcqCompletedVideos;
+
+            const idx = STUDENT_DATA.students.findIndex(s => s.studentID === student.studentID);
+            if (idx !== -1) {
+                STUDENT_DATA.students[idx].completedVideos = completedVideoIds;
+                STUDENT_DATA.students[idx].completedMCQVideos = mcqCompletedVideos;
+                STUDENT_DATA.students[idx].courseProgress = calculateProgress();
+            }
+            currentStudentData.courseProgress = calculateProgress();
+
+            loginPage.style.display = 'none';
+            appContainer.classList.add('active');
+
+            const name = student.studentName || 'Student';
+            document.getElementById('headerStudentName').textContent = name;
+            document.getElementById('noticeStudentName').textContent = name;
+            document.getElementById('sidebarStudentName').textContent = student.studentID || 'Student Portal';
+            const initials = name.split(' ').filter(Boolean).map(p => p[0]).slice(0, 2).join('').toUpperCase() || 'ST';
+            document.getElementById('headerStudentInitials').textContent = initials;
+
+            navigateTo('notice');
+            renderVideos();
+            renderMaterials();
+            renderMCQ();
+            updateDashboard();
+            updateProfile();
+            checkCompletion();
+
+            showToast(`Welcome, ${name}.`, 'success');
+            localStorage.setItem('lms_session', student.studentID);
+        }
+
+        // LOGOUT
+        function handleLogout() {
+            localStorage.removeItem('lms_session');
+            appContainer.classList.remove('active');
+            loginPage.style.display = 'grid';
+            loginStudentId.value = '';
+            loginPassword.value = '';
+            loginPassword.type = 'password';
+            togglePasswordBtn.innerHTML = '<i class="fas fa-eye"></i>';
+            loginError.classList.remove('show');
+            currentStudent = null;
+            currentStudentData = null;
+            currentCourseData = null;
+            completedVideoIds = [];
+            mcqCompletedVideos = [];
+            mcqAnswers = {};
+            currentMcqVideo = null;
+            closeMobileSidebar();
+            closePlayer();
+            showToast('Logged out successfully.', 'info');
+        }
+
+        // INIT
+        async function init() {
+            const ok = await loadAllData();
+            if (!ok) return;
+            setupPlayerControls();
+
+            const sessionId = localStorage.getItem('lms_session');
+            if (sessionId) {
+                const student = loadStudentData(sessionId);
+                if (student) {
+                    loginStudentId.value = sessionId;
+                    loginPassword.value = student.password || '';
+                    handleLogin(new Event('submit'));
+                    return;
+                }
+                localStorage.removeItem('lms_session');
+            }
+            loginPage.style.display = 'grid';
+            appContainer.classList.remove('active');
+        }
+
+        loginForm.addEventListener('submit', handleLogin);
+        logoutBtn.addEventListener('click', handleLogout);
+        document.querySelectorAll('.app-nav .nav-btn[data-page]').forEach(btn => {
+            btn.addEventListener('click', function() { navigateTo(this.dataset.page); });
+        });
+        document.getElementById('startCourseBtn').addEventListener('click', function() {
+            navigateTo('dashboard');
+        });
+
+        window.startMcqTest = startMcqTest;
+        window.renderMCQ = renderMCQ;
+        window.currentMcqVideo = currentMcqVideo;
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
